@@ -73,14 +73,14 @@ contract EnglishAuction {
      * @dev Follows Checks-Effects-Interactions (CEI).
      * Bidders must exceed the current highest bid.
      */
-    function bid() external payable noReentrant {   
+    function bid() external payable noReentrant {
         // Checks: Ensure auction is still active and bid is sufficient
         if (block.timestamp >= endAt) revert EnglishAuction__ExpiredAuction();
         if (msg.value <= highestBid) revert EnglishAuction__NotEnoughBid();
 
         // Effects: Record previous bidder's pending refund
         if (highestBidder != address(0)) {
-            pendingReturns[highestBidder] += highestBid;    
+            pendingReturns[highestBidder] += highestBid;
         }
 
         // Effects: Update highest bidder and bid amount
@@ -96,12 +96,12 @@ contract EnglishAuction {
         // Checks: Ensure caller has funds to withdraw
         uint256 amount = pendingReturns[msg.sender];
         if (amount == 0) revert EnglishAuction__NotEnoughFunds();
-        
+
         // Effects: Reset balance before interaction to prevent reentrancy
         pendingReturns[msg.sender] = 0;
-        
+
         // Interactions: Send ETH to caller
-        (bool success, ) = payable(msg.sender).call{value: amount}("");
+        (bool success,) = payable(msg.sender).call{value: amount}("");
         if (!success) revert EnglishAuction__ErrorTransfer();
     }
 
@@ -113,13 +113,13 @@ contract EnglishAuction {
         // Checks: Ensure time expired and auction hasn't been closed yet
         if (block.timestamp < endAt) revert EnglishAuction__AuctionNotEnded();
         if (ended) revert EnglishAuction__AlreadyEnded();
-        
+
         // Effects: Mark auction as finalized
         ended = true;
 
         // Interactions: Transfer winning bid to the seller if bids exist
         if (highestBidder != address(0)) {
-            (bool success, ) = seller.call{value: highestBid}("");
+            (bool success,) = seller.call{value: highestBid}("");
             if (!success) revert EnglishAuction__TransferFailed();
         }
     }

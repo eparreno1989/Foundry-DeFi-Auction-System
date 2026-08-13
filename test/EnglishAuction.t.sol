@@ -3,11 +3,11 @@ pragma solidity ^0.8.35;
 
 import {Test} from "forge-std/Test.sol";
 import {
-    EnglishAuction, 
-    EnglishAuction__NotEnoughBid, 
-    EnglishAuction__ExpiredAuction, 
-    EnglishAuction__NotEnoughFunds, 
-    EnglishAuction__AuctionNotEnded, 
+    EnglishAuction,
+    EnglishAuction__NotEnoughBid,
+    EnglishAuction__ExpiredAuction,
+    EnglishAuction__NotEnoughFunds,
+    EnglishAuction__AuctionNotEnded,
     EnglishAuction__AlreadyEnded
 } from "../src/EnglishAuction.sol";
 
@@ -103,7 +103,7 @@ contract EnglishAuctionTest is Test {
         // Segundo retiro debe fallar
         vm.expectRevert(EnglishAuction__NotEnoughFunds.selector);
         auction.withdraw();
-        vm.stopPrank(); 
+        vm.stopPrank();
     }
 
     function test_RevertWhen_EndAuctionTooEarly() public {
