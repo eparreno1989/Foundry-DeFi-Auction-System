@@ -1,0 +1,20 @@
+'forge clean' running (wd: ./Foundry-DeFi-Auction-System)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: C:\Users\Erick\Documents\Proyectos Solidity\Portafolio\Foundry-DeFi-Auction-System)
+INFO:Detectors:
+Detector: timestamp
+EnglishAuction.bid() (src/EnglishAuction.sol#73-86) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= endAt (src/EnglishAuction.sol#77)
+EnglishAuction.endAuction() (src/EnglishAuction.sol#109-122) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < endAt (src/EnglishAuction.sol#112)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in EnglishAuction.withdraw() (src/EnglishAuction.sol#93-104):
+	- (success,None) = address(msg.sender).call{value: amount}() (src/EnglishAuction.sol#101-103)
+Low level call in EnglishAuction.endAuction() (src/EnglishAuction.sol#109-122):
+	- (success,None) = seller.call{value: highestBid}() (src/EnglishAuction.sol#120)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (1 contracts with 102 detectors), 4 result(s) found
