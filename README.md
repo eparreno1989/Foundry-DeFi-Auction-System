@@ -49,7 +49,7 @@ Prerequisites
 
 Installation
 ```Bash
-git clone https://github.com/TU-USUARIO/Foundry-DeFi-Auction-System.git
+git clone https://github.com/eparreno1989/Foundry-DeFi-Auction-System.git
 cd Foundry-DeFi-Auction-System
 forge install
 ```
